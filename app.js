@@ -195,7 +195,7 @@ const seen = new Set(), eye = new IntersectionObserver(es => es.forEach(e => e.i
 new IntersectionObserver(es => es.forEach(e => e.isIntersecting && stroll()), { threshold: .45 }).observe($('#ground'));
 let last = 0;
 function frame(now) {
-  requestAnimationFrame(frame); if (now - last < 7) return; last = now;
+  requestAnimationFrame(frame); if (now - last < 13) return; last = now;
   if (seen.has('top')) hero(now);
   if (seen.has('size')) { const x = sizer.tick(), w = x - 6; sole.style.cssText = `width:${w}px;transform:translateY(${bench.h - 74}px) translateY(-100%)` }
   if (seen.has('miles')) { runner.tick(); const l = runner.lay(runner.gl.w, runner.gl.h), f = clamp((runner.x - l.a) / (l.b - l.a)); if (Math.abs(f - wear.m) > .001) { wear.m = f; wear.draw() } }
