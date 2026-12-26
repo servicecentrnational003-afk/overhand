@@ -123,8 +123,8 @@ class LaceSlider {
   size() { this.gl.resize(); this.x = null }
   tick() {
     const l = this.lay(this.gl.w, this.gl.h), f = (this.i.value - this.i.min) / (this.i.max - this.i.min), tx = mix(l.a, l.b, f);
-    if (this.x == null) { this.x = tx; this.v = 0; this.r.line(l.x0, l.y, tx, l.y) } this.v = (this.v + (tx - this.x) * .16) * (calm ? 0 : .72); this.x = calm ? tx : this.x + this.v;
-    const lift = Math.min(46, Math.abs(this.v) * 2.2) + (this.i.matches(':active') ? 14 : 0); this.up = mix(this.up || 0, lift, .2); const r = this.r; r.floor = l.y; r.len = Math.max(20, Math.hypot(this.x - l.x0, this.up) * 1.002); r.pin(0, l.x0, l.y); r.pin(r.n - 1, this.x, l.y - this.up); r.step(20);
+    if (this.x == null) { this.x = tx; this.v = 0; this.r.line(l.x0, l.y, tx, l.y) } this.v = (this.v + (tx - this.x) * .16) * (calm ? 0 : .72); const was = this.x; this.x = calm ? tx : this.x + this.v; const sq = (this.x - l.x0) / Math.max(1, was - l.x0); if (sq < 1) for (let i = 0; i < this.r.n * 2; i += 2) { this.r.p[i] = l.x0 + (this.r.p[i] - l.x0) * sq; this.r.q[i] = l.x0 + (this.r.q[i] - l.x0) * sq }
+    const lift = Math.min(46, Math.max(0, this.v) * 2.2) + (this.i.matches(':active') ? 14 : 0); this.up = mix(this.up || 0, lift, .2); const r = this.r; r.floor = l.y; r.len = Math.max(20, Math.hypot(this.x - l.x0, this.up) * 1.002); r.pin(0, l.x0, l.y); r.pin(r.n - 1, this.x, l.y - this.up); r.step(20);
     const p = smooth(r.pts(), 4), L = length(p); this.gl.clear(); this.gl.draw(p, { col: rgb(MODELS[cur].lace), w: l.w, s0: 5000 - L, tip: [-1e9, 5000 - l.w * 3.6], shadow: .3, lift: l.w * .9 }); return this.x;
   }
 }
@@ -138,7 +138,7 @@ function layBench() {
   sizeR.style.left = x(24) - 22 + 'px'; sizeR.style.width = x(31.5) - x(24) + 44 + 'px'; sizeR.style.right = 'auto';
   ticks.innerHTML = Array.from({ length: 33 }, (_, i) => `<i style="left:${x(i) - 1}px"></i>`).join('');
 }
-function showSize() { const c = cmOf(), i = +sizeR.value; $('#cm').textContent = c + ' cm'; $('#us').textContent = c - 18; $('#uk').textContent = c - 19; $('#eu').textContent = EU[i]; sizeR.setAttribute('aria-valuetext', `${c} centimetres, US ${c - 18}`);[...ticks.children].forEach((t, k) => t.classList.toggle('on', k == Math.round(c))) }
+function showSize() { const c = cmOf(), i = +sizeR.value; $('#cm').textContent = c + ' cm'; $('#us').textContent = c - 18; $('#uk').textContent = c - 19; $('#eu').textContent = EU[i]; sizeR.setAttribute('aria-valuetext', `${c} centimetres, US ${c - 18}`);[...ticks.children].forEach((t, k) => t.classList.toggle('on', k == Math.floor(c))) }
 sizeR.addEventListener('input', showSize);
 
 /* ---------- miles ---------- */
