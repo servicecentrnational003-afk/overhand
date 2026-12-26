@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overhand running shoes</title>
+<meta name="description" content="Overhand makes three running shoes. Pull the lace to change the pair, measure your foot with it, and tie it to order.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://servicecentrnational003-afk.github.io/overhand/">
+<meta property="og:title" content="Overhand, a sneaker shop you change by pulling the lace">
+<meta property="og:description" content="Pull the lace to change the pair, measure your foot with it, and tie it to order. A concept by SFX Design Studio.">
+<meta property="og:image" content="https://servicecentrnational003-afk.github.io/overhand/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#size">Skip to sizes</a>
+<header>
+  <a class="logo" href="#top">Overhand</a>
+  <nav aria-label="Main">
+    <a href="#size">Size</a><a href="#miles">500 miles</a><a href="#ground">Ground</a>
+    <a class="bag" href="#tie">Bag <span id="bagn">0</span></a>
+  </nav>
+</header>
+<main>
+<section id="top" aria-label="Shoes">
+  <div class="sheet" id="sheetA"><div class="word" aria-hidden="true"></div><img class="shoe" alt=""></div>
+  <div class="sheet" id="sheetB"><div class="word" aria-hidden="true"></div><img class="shoe" alt=""></div>
+  <canvas class="lace" id="laceTop" aria-hidden="true"></canvas>
+  <div class="pitch">
+    <h1 class="sr"><span id="mname">Reef</span></h1>
+    <p id="mtext"></p>
+    <p class="price" id="mprice"></p>
+    <a class="btn" href="#size">Choose your size</a>
+  </div>
+  <button class="grab" id="grab" type="button"><span>Pull the lace</span></button>
+  <p class="sr" aria-live="polite" id="say"></p>
+</section>
+
+<section id="size">
+  <h2>Measure with the lace</h2>
+  <p class="lead">Stand against a wall. Heel to longest toe is your number. Pull the lace to match it.</p>
+  <div class="bench">
+    <img id="sole" alt="">
+    <canvas class="lace" id="laceSize" aria-hidden="true"></canvas>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <input type="range" id="sizeR" min="0" max="15" step="1" value="6" aria-label="Foot length">
+  </div>
+  <div class="readout">
+    <p class="big" id="cm">27 cm</p>
+    <dl><div><dt>US</dt><dd id="us"></dd></div><div><dt>UK</dt><dd id="uk"></dd></div><div><dt>EU</dt><dd id="eu"></dd></div></dl>
+    <button class="btn" id="add" type="button">Add to bag</button>
+  </div>
+</section>
+
+<section id="miles">
+  <h2><span id="mi">0</span> miles</h2>
+  <p class="lead" id="mitext"></p>
+  <canvas id="wear" role="img" aria-label="The shoe wearing in as the miles go up"></canvas>
+  <div class="run">
+    <canvas class="lace" id="laceMiles" aria-hidden="true"></canvas>
+    <input type="range" id="mileR" min="0" max="500" step="5" value="0" aria-label="Miles run">
+    <span class="hint" id="mhint" aria-hidden="true">Pull to run</span>
+  </div>
+</section>
+
+<section id="ground">
+  <h2 class="sr">Leave a mark</h2>
+  <canvas id="soil" tabindex="0" role="img" aria-label="Ground you can walk on. Press Enter to leave a footprint."></canvas>
+  <div class="gnote"><p id="gtext"></p><button type="button" class="quiet" id="rake">Smooth it over</button></div>
+</section>
+
+<section id="tie">
+  <canvas class="lace" id="laceTie" aria-hidden="true"></canvas>
+  <div class="order" id="order" aria-live="polite"></div>
+</section>
+</main>
+<footer><p>Overhand is a concept shop by SFX Design Studio. The shoes are not real and nothing is charged.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
